@@ -1,0 +1,27 @@
+name: Model XML validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate-xml:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate UPPAAL model XML files
+        run: |
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+
+          for path in ("model_original.xml", "model_with_countermeasures.xml"):
+              ET.parse(path)
+              print(f"Valid XML: {path}")
+          PY
