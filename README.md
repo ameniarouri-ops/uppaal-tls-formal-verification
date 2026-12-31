@@ -1,5 +1,7 @@
 # Formal Modelling of a TLS Handshake and Abstract Attack Scenarios with UPPAAL
 
+[![Model XML validation](https://github.com/ameniarouri-ops/uppaal-tls-formal-verification/actions/workflows/xml-check.yml/badge.svg)](https://github.com/ameniarouri-ops/uppaal-tls-formal-verification/actions/workflows/xml-check.yml)
+
 University project developed at the Faculty of Sciences of Tunis, Université Tunis El Manar.
 
 This project uses UPPAAL timed automata to model a simplified TLS-style handshake and explore selected protocol and implementation weakness scenarios. It is an educational formal model, not an implementation or security assessment of a production TLS stack.
@@ -42,7 +44,7 @@ Open either XML model in UPPAAL, inspect the templates and declarations, then ru
 - No real cryptographic operations, certificate validation or production network stack.
 - No real man-in-the-middle implementation.
 - Results apply only to the assumptions and properties encoded in these models.
-- The repository contains the models and report; it does not include a standalone automated test runner.
+- GitHub Actions checks that both model files are well-formed XML. This structural check does not execute UPPAAL or validate the semantics of the timed automata and CTL queries.
 
 ## Authors
 
